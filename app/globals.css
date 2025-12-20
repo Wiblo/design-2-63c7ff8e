@@ -244,11 +244,9 @@
     background-color: oklch(0.70 0.12 85);
   }
 
-  /* Christmas decorative border - solid stripe pattern */
-  .border-christmas-stripe {
-    border-width: 6px;
-    border-style: solid;
-    border-image: repeating-linear-gradient(
+  /* Christmas decorative stripe - solid background pattern */
+  .bg-christmas-stripe {
+    background: repeating-linear-gradient(
       90deg,
       oklch(0.50 0.20 20) 0px,
       oklch(0.50 0.20 20) 20px,
@@ -256,7 +254,7 @@
       oklch(0.40 0.10 155) 40px,
       oklch(0.70 0.12 85) 40px,
       oklch(0.70 0.12 85) 60px
-    ) 1;
+    );
   }
 
   /* Traditional decorative pattern backgrounds */
