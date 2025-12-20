@@ -45,7 +45,7 @@ export function HeroWithImage({
     <main className={cn(sizeClasses[size], className)}>
       <div className="relative flex w-full flex-1 flex-col overflow-hidden border-4 border-primary bg-black shadow-2xl">
         {/* Christmas decorative top border */}
-        <div className="absolute left-0 right-0 top-0 z-10 h-3 bg-christmas-stripe" />
+        <div className="absolute left-0 right-0 top-0 z-20 h-8 bg-christmas-stripe"></div>
 
         {/* Background Image */}
         {backgroundImage && (
@@ -108,7 +108,7 @@ export function HeroWithImage({
         </div>
 
         {/* Christmas decorative bottom border */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 h-3 bg-christmas-stripe" />
+        <div className="absolute bottom-0 left-0 right-0 z-20 h-8 bg-christmas-stripe"></div>
       </div>
     </main>
   )
