@@ -13,8 +13,8 @@ export default function Home() {
       <HeroWithImage
         subtitle="Dr. Kamilah Jordaan"
         title="Sports & Family Chiropractic Care"
-        backgroundImage="https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=80&w=2069&auto=format&fit=crop"
-        backgroundImageAlt="Christmas festive decorations and warm holiday atmosphere"
+        backgroundImage="/dr-kamilah-professional-portrait.jpeg"
+        backgroundImageAlt="Dr. Kamilah Jordaan - Professional Chiropractor"
         ctaText="Book Your Appointment"
         ctaUrl={businessInfo.bookingUrl}
       />
