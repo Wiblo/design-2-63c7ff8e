@@ -81,33 +81,35 @@ function ServiceCard({ service }: { service: Service }) {
   const Icon = service.icon
 
   return (
-    <div className="group h-full overflow-hidden rounded-2xl bg-card shadow-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
+    <div className="group h-full overflow-hidden border-2 border-accent bg-card shadow-lg transition-all duration-300 hover:border-primary hover:shadow-2xl">
       {/* Image */}
-      <div className="relative h-56 w-full flex-shrink-0 overflow-hidden bg-muted">
+      <div className="relative h-56 w-full flex-shrink-0 overflow-hidden border-b-2 border-accent bg-muted">
         <Image
           src={service.image}
           alt={service.name}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
+        {/* Christmas overlay on hover */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       </div>
 
       {/* Content */}
-      <div className="flex flex-col p-5">
+      <div className="flex flex-col p-6 bg-snowflake-pattern">
         {/* Icon & Title */}
         <div className="mb-3 flex items-start gap-3">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center border-2 border-christmas-gold bg-accent/20 text-christmas-green">
             <Icon className="h-5 w-5" />
           </div>
           <div className="flex-1">
-            <h3 className="font-heading text-lg font-semibold text-foreground">
+            <h3 className="font-heading text-lg font-bold uppercase tracking-wide text-christmas-green">
               {service.name}
             </h3>
-            <div className="mt-1 flex items-center gap-3 text-xs text-muted-foreground">
+            <div className="mt-1 flex items-center gap-3 text-xs font-semibold text-muted-foreground">
               <span>{service.duration}</span>
               <span>•</span>
-              <span className="font-medium text-primary">{service.price}</span>
+              <span className="font-bold text-christmas-red">{service.price}</span>
             </div>
           </div>
         </div>
@@ -123,7 +125,7 @@ function ServiceCard({ service }: { service: Service }) {
                 key={idx}
                 className="flex items-center gap-2 text-xs text-muted-foreground"
               >
-                <ChevronRight className="h-3 w-3 flex-shrink-0 text-primary" />
+                <ChevronRight className="h-3 w-3 flex-shrink-0 text-christmas-red" />
                 <span>{benefit}</span>
               </li>
             ))}
@@ -131,10 +133,10 @@ function ServiceCard({ service }: { service: Service }) {
         )}
 
         {/* CTA Button */}
-        <div className="mt-auto border-t border-border pt-4">
+        <div className="mt-auto border-t-2 border-accent pt-4">
           <Link
             href={service.slug ? `/services/${service.slug}` : '#'}
-            className="group/btn flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+            className="group/btn flex w-full items-center justify-center gap-2 border-2 border-secondary bg-secondary px-4 py-3 text-sm font-bold uppercase tracking-wide text-secondary-foreground shadow-md transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-lg"
           >
             Learn More
             <span className="relative inline-block h-4 w-4">
@@ -162,15 +164,15 @@ export function FeaturedServices({
   const featuredServices = getFeaturedServices()
 
   return (
-    <SectionWrapper className={cn("bg-background", className)}>
+    <SectionWrapper className={cn("bg-holly-pattern bg-background", className)}>
       <Container>
         {/* Header */}
         <div className="mb-12 text-center">
-          <h2 className="font-heading mb-4 text-3xl font-bold text-foreground md:text-4xl lg:text-5xl">
+          <h2 className="font-heading mb-4 border-b-4 border-christmas-gold pb-3 text-3xl font-bold uppercase tracking-wide text-christmas-red md:text-4xl lg:text-5xl">
             {title}
           </h2>
           {subtitle && (
-            <p className="mx-auto max-w-3xl text-lg text-muted-foreground">
+            <p className="mx-auto max-w-3xl text-lg font-semibold text-foreground">
               {subtitle}
             </p>
           )}
@@ -188,7 +190,7 @@ export function FeaturedServices({
           <div className="mt-12 text-center">
             <Link
               href={ctaUrl}
-              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-base font-medium text-primary-foreground transition-all hover:bg-primary-hover"
+              className="group inline-flex items-center justify-center gap-2 border-2 border-christmas-gold bg-accent px-8 py-4 text-base font-bold uppercase tracking-wide text-accent-foreground shadow-lg transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-xl"
             >
               {ctaText}
               <span className="relative inline-block h-4 w-4">

@@ -46,99 +46,100 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --radius-4xl: 2rem; /* Extra large border radius for hero sections */
+  --radius: 0.25rem; /* Less rounded for traditional look */
+  --radius-4xl: 0.5rem; /* Less rounded borders for hero sections */
 
-  /* Base colors - white/black */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.28 0 0); /* charcoal #3A3A3A for text */
+  /* Base colors - Christmas off-white/cream background */
+  --background: oklch(0.98 0.01 80); /* Warm cream background */
+  --foreground: oklch(0.25 0.02 30); /* Dark brown/charcoal for text */
 
-  /* Card colors */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.28 0 0); /* charcoal */
+  /* Card colors - Slightly warmer cards */
+  --card: oklch(0.99 0.01 70);
+  --card-foreground: oklch(0.25 0.02 30);
 
   /* Popover colors */
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.28 0 0); /* charcoal */
+  --popover: oklch(0.99 0.01 70);
+  --popover-foreground: oklch(0.25 0.02 30);
 
-  /* Primary brand color - sage green #8FB584 */
-  --primary: oklch(0.70 0.08 142); /* sage-primary */
-  --primary-foreground: oklch(0.99 0 0); /* white text on sage */
+  /* Primary brand color - Christmas Red #C41E3A */
+  --primary: oklch(0.50 0.20 20); /* Rich Christmas red */
+  --primary-foreground: oklch(0.99 0 0); /* White text on red */
 
-  /* Secondary colors - sage-soft #B8D4B0 for backgrounds */
-  --secondary: oklch(0.83 0.06 142); /* sage-soft for subtle backgrounds */
-  --secondary-foreground: oklch(0.28 0 0); /* charcoal text */
+  /* Secondary colors - Christmas Green #165B33 */
+  --secondary: oklch(0.40 0.10 155); /* Deep forest green */
+  --secondary-foreground: oklch(0.99 0 0); /* White text on green */
 
-  /* Muted colors - light backgrounds and warm-gray secondary text */
-  --muted: oklch(0.83 0.06 142); /* sage-soft for muted backgrounds */
-  --muted-foreground: oklch(0.48 0 0); /* warm-gray #6B6B6B for secondary text */
+  /* Muted colors - Soft gold/beige for backgrounds */
+  --muted: oklch(0.92 0.03 80); /* Soft golden beige */
+  --muted-foreground: oklch(0.45 0.02 40); /* Darker brown for secondary text */
 
-  /* Accent colors - sage accents */
-  --accent: oklch(0.83 0.06 142); /* sage-soft */
-  --accent-foreground: oklch(0.28 0 0); /* charcoal */
+  /* Accent colors - Christmas Gold */
+  --accent: oklch(0.70 0.12 85); /* Rich gold */
+  --accent-foreground: oklch(0.25 0.02 30); /* Dark text on gold */
 
   /* Destructive colors */
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
 
-  /* Border and input colors */
-  --border: oklch(0.90 0 0); /* neutral light gray for borders */
-  --input: oklch(0.90 0 0); /* neutral light gray */
-  --ring: oklch(0.70 0.08 142); /* sage-primary for focus rings */
+  /* Border and input colors - Gold/tan borders */
+  --border: oklch(0.80 0.04 75); /* Warm tan borders */
+  --input: oklch(0.85 0.03 80); /* Light tan */
+  --ring: oklch(0.50 0.20 20); /* Christmas red for focus rings */
 
-  /* Chart colors */
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  /* Chart colors - Christmas themed */
+  --chart-1: oklch(0.50 0.20 20); /* Red */
+  --chart-2: oklch(0.40 0.10 155); /* Green */
+  --chart-3: oklch(0.70 0.12 85); /* Gold */
+  --chart-4: oklch(0.60 0.08 30); /* Bronze */
+  --chart-5: oklch(0.85 0.05 50); /* Cream */
 
   /* Sidebar colors */
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.65 0.08 150);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.95 0.02 150);
-  --sidebar-accent-foreground: oklch(0.25 0 0);
-  --sidebar-border: oklch(0.90 0.01 150);
-  --sidebar-ring: oklch(0.65 0.08 150);
+  --sidebar: oklch(0.96 0.02 75);
+  --sidebar-foreground: oklch(0.25 0.02 30);
+  --sidebar-primary: oklch(0.50 0.20 20);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.92 0.03 80);
+  --sidebar-accent-foreground: oklch(0.25 0.02 30);
+  --sidebar-border: oklch(0.80 0.04 75);
+  --sidebar-ring: oklch(0.50 0.20 20);
 
-  /* Custom color for primary hover state - sage-dark #7A9F6F */
-  --primary-hover: oklch(0.62 0.07 142);
+  /* Custom color for primary hover state - Darker Christmas red */
+  --primary-hover: oklch(0.42 0.22 20);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* Dark Christmas night theme */
+  --background: oklch(0.15 0.02 30); /* Deep forest night */
+  --foreground: oklch(0.96 0.01 70); /* Warm cream text */
+  --card: oklch(0.20 0.03 25);
+  --card-foreground: oklch(0.96 0.01 70);
+  --popover: oklch(0.20 0.03 25);
+  --popover-foreground: oklch(0.96 0.01 70);
+  --primary: oklch(0.60 0.20 20); /* Lighter Christmas red */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.45 0.12 155); /* Lighter forest green */
+  --secondary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.25 0.03 30);
+  --muted-foreground: oklch(0.70 0.02 60);
+  --accent: oklch(0.75 0.12 85); /* Bright gold */
+  --accent-foreground: oklch(0.20 0.03 25);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: oklch(0.35 0.04 40);
+  --input: oklch(0.30 0.03 35);
+  --ring: oklch(0.60 0.20 20);
+  --chart-1: oklch(0.60 0.20 20);
+  --chart-2: oklch(0.45 0.12 155);
+  --chart-3: oklch(0.75 0.12 85);
+  --chart-4: oklch(0.65 0.10 35);
+  --chart-5: oklch(0.55 0.08 50);
+  --sidebar: oklch(0.18 0.03 28);
+  --sidebar-foreground: oklch(0.96 0.01 70);
+  --sidebar-primary: oklch(0.60 0.20 20);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.25 0.03 30);
+  --sidebar-accent-foreground: oklch(0.96 0.01 70);
+  --sidebar-border: oklch(0.35 0.04 40);
+  --sidebar-ring: oklch(0.60 0.20 20);
 }
 
 @layer base {
@@ -218,8 +219,56 @@
     max-width: 50rem;
   }
 
-  /* Sage color utilities for text */
-  .text-sage-dark {
-    color: oklch(0.62 0.07 142); /* sage-dark #7A9F6F */
+  /* Christmas color utilities */
+  .text-christmas-red {
+    color: oklch(0.50 0.20 20);
+  }
+
+  .text-christmas-green {
+    color: oklch(0.40 0.10 155);
+  }
+
+  .text-christmas-gold {
+    color: oklch(0.70 0.12 85);
+  }
+
+  .bg-christmas-red {
+    background-color: oklch(0.50 0.20 20);
+  }
+
+  .bg-christmas-green {
+    background-color: oklch(0.40 0.10 155);
+  }
+
+  .bg-christmas-gold {
+    background-color: oklch(0.70 0.12 85);
+  }
+
+  /* Christmas decorative border */
+  .border-christmas-stripe {
+    border-width: 3px;
+    border-style: solid;
+    border-image: repeating-linear-gradient(
+      90deg,
+      oklch(0.50 0.20 20) 0px,
+      oklch(0.50 0.20 20) 15px,
+      oklch(0.40 0.10 155) 15px,
+      oklch(0.40 0.10 155) 30px,
+      oklch(0.70 0.12 85) 30px,
+      oklch(0.70 0.12 85) 45px
+    ) 1;
+  }
+
+  /* Traditional decorative pattern backgrounds */
+  .bg-holly-pattern {
+    background-image: radial-gradient(circle at 20% 30%, oklch(0.40 0.10 155 / 0.05) 1px, transparent 1px),
+                      radial-gradient(circle at 80% 70%, oklch(0.50 0.20 20 / 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-snowflake-pattern {
+    background-image: radial-gradient(circle at 25% 25%, oklch(0.70 0.12 85 / 0.08) 2px, transparent 2px),
+                      radial-gradient(circle at 75% 75%, oklch(0.70 0.12 85 / 0.08) 2px, transparent 2px);
+    background-size: 60px 60px;
   }
 }

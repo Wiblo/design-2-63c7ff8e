@@ -43,10 +43,13 @@ export function HeroWithImage({
 
   return (
     <main className={cn(sizeClasses[size], className)}>
-      <div className="relative flex w-full flex-1 flex-col overflow-hidden rounded-4xl bg-black">
+      <div className="relative flex w-full flex-1 flex-col overflow-hidden border-4 border-primary bg-black shadow-2xl">
+        {/* Christmas decorative top border */}
+        <div className="absolute left-0 right-0 top-0 z-10 h-3 border-christmas-stripe" />
+
         {/* Background Image */}
         {backgroundImage && (
-          <div className="absolute h-full w-full overflow-hidden rounded-4xl">
+          <div className="absolute h-full w-full overflow-hidden">
             <Image
               src={backgroundImage}
               alt={backgroundImageAlt}
@@ -55,39 +58,39 @@ export function HeroWithImage({
               priority
               sizes="100vw"
             />
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-black/20" />
+            {/* Christmas overlay with warm tint */}
+            <div className="absolute inset-0 bg-gradient-to-b from-primary/30 via-black/40 to-secondary/30" />
           </div>
         )}
 
         {/* Content */}
         <div className="relative flex h-full flex-1 flex-col justify-end gap-8 p-8 pt-52 lg:p-20 lg:pb-20">
-          <div className="max-w-200 bg-transparent">
+          <div className="max-w-200 rounded-sm border-2 border-accent/40 bg-background/95 p-6 shadow-2xl backdrop-blur-sm">
             <div className="flex flex-col gap-6 text-balance">
               {subtitle && (
-                <h1 className="text-white">
-                  <span className="border-l-4 border-primary pl-4 text-lg font-medium md:text-xl">
+                <h1 className="text-foreground">
+                  <span className="border-l-4 border-christmas-red pl-4 text-lg font-semibold uppercase tracking-wide md:text-xl">
                     {subtitle}
                   </span>
                 </h1>
               )}
 
               <span
-                className="font-heading text-3xl leading-tight text-white md:text-4xl lg:text-5xl"
-                style={{ fontWeight: 700 }}
+                className="font-heading text-3xl leading-tight text-christmas-green md:text-4xl lg:text-5xl"
+                style={{ fontWeight: 700, textShadow: '1px 1px 2px rgba(0,0,0,0.1)' }}
               >
                 {title}
               </span>
             </div>
           </div>
 
-          {/* CTA Button */}
+          {/* CTA Button - Traditional Christmas styling */}
           {ctaText && ctaUrl && (
             <div className="flex">
               <div className="xs:flex-row flex flex-col gap-2 sm:flex-row">
                 <Link
                   href={ctaUrl}
-                  className="group relative flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-white transition-all ease-in-out hover:rounded-xl hover:bg-primary-hover"
+                  className="group relative flex min-h-12 items-center justify-center border-2 border-primary bg-primary px-8 py-4 font-bold uppercase tracking-wide text-white shadow-lg transition-all ease-in-out hover:border-primary-hover hover:bg-primary-hover hover:shadow-xl"
                 >
                   <span className="flex flex-1 items-center justify-center gap-x-2">
                     <span className="flex flex-row items-center gap-x-[4px]">
@@ -103,6 +106,9 @@ export function HeroWithImage({
             </div>
           )}
         </div>
+
+        {/* Christmas decorative bottom border */}
+        <div className="absolute bottom-0 left-0 right-0 z-10 h-3 border-christmas-stripe" />
       </div>
     </main>
   )
