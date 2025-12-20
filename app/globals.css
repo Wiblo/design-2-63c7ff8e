@@ -244,18 +244,18 @@
     background-color: oklch(0.70 0.12 85);
   }
 
-  /* Christmas decorative border */
+  /* Christmas decorative border - solid stripe pattern */
   .border-christmas-stripe {
-    border-width: 3px;
+    border-width: 6px;
     border-style: solid;
     border-image: repeating-linear-gradient(
       90deg,
       oklch(0.50 0.20 20) 0px,
-      oklch(0.50 0.20 20) 15px,
-      oklch(0.40 0.10 155) 15px,
-      oklch(0.40 0.10 155) 30px,
-      oklch(0.70 0.12 85) 30px,
-      oklch(0.70 0.12 85) 45px
+      oklch(0.50 0.20 20) 20px,
+      oklch(0.40 0.10 155) 20px,
+      oklch(0.40 0.10 155) 40px,
+      oklch(0.70 0.12 85) 40px,
+      oklch(0.70 0.12 85) 60px
     ) 1;
   }
 
