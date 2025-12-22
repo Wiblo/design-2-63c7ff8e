@@ -135,9 +135,6 @@ export function WibloDesignBridge() {
     }
 
     window.addEventListener("message", onMsg)
-
-    // NEW: Send BRIDGE_READY on mount - parent will respond with current state
-    // This handles hot-reloads: new iframe content announces itself, parent re-sends enable/disable
     window.parent?.postMessage({ type: "BRIDGE_READY" }, "*")
 
     // Error monitoring
@@ -168,50 +165,43 @@ export function WibloDesignBridge() {
     }
     window.addEventListener('unhandledrejection', onUnhandledRejection)
 
-    // Check for Next.js error overlay
-    const checkForBuildError = () => {
-      const nextjsError = document.querySelector('nextjs-portal')
-      const errorOverlay = document.querySelector('[data-nextjs-dialog]')
-      const buildError = document.querySelector('body > pre')
+    // Detect Next.js error overlay (for errors caught by React/Next.js error boundaries)
+    const checkForNextjsErrorOverlay = () => {
+      const errorDialog = document.querySelector('[data-nextjs-dialog]')
+      if (!errorDialog) return
 
-      if (nextjsError || errorOverlay) {
-        const errorTitle = document.querySelector('[data-nextjs-dialog-header]')?.textContent
-          || document.querySelector('h1')?.textContent
-          || 'Build error detected'
-        const errorBody = document.querySelector('[data-nextjs-codeframe]')?.textContent
-          || document.querySelector('[data-nextjs-dialog-body]')?.textContent
-          || ''
+      const header = (errorDialog.querySelector('[data-nextjs-dialog-header]') as HTMLElement)?.textContent || ''
+      const body = (errorDialog.querySelector('[data-nextjs-dialog-body]') as HTMLElement)?.textContent || ''
+      const codeframe = (errorDialog.querySelector('[data-nextjs-codeframe]') as HTMLElement)?.textContent || ''
 
-        const msg = errorTitle + (errorBody ? '\n' + errorBody : '')
-        if (!reportedErrors.has(msg)) {
-          reportedErrors.add(msg)
-          window.parent?.postMessage({ type: 'PREVIEW_ERROR', error: { message: msg, type: 'build' } }, '*')
-        }
-      } else if (buildError && document.title.includes('Error')) {
-        // Plain text error page (common for syntax errors)
-        const msg = buildError.textContent?.slice(0, 1000) || 'Build error'
-        if (!reportedErrors.has(msg)) {
-          reportedErrors.add(msg)
-          window.parent?.postMessage({ type: 'PREVIEW_ERROR', error: { message: msg, type: 'build' } }, '*')
-        }
-      }
+      const message = [header, body, codeframe].filter(Boolean).join('\n').slice(0, 2000)
+      if (!message || reportedErrors.has(message)) return
+
+      reportedErrors.add(message)
+      window.parent?.postMessage({
+        type: 'PREVIEW_ERROR',
+        error: { message, type: 'nextjs-overlay' }
+      }, '*')
     }
 
-    // Check immediately if page is loaded, otherwise wait for load event
+    const overlayObserver = new MutationObserver(() => {
+      checkForNextjsErrorOverlay()
+    })
+    overlayObserver.observe(document.body, { childList: true, subtree: true })
+
     if (document.readyState === 'complete') {
-      checkForBuildError()
+      checkForNextjsErrorOverlay()
     } else {
-      window.addEventListener('load', checkForBuildError)
+      window.addEventListener('load', checkForNextjsErrorOverlay)
     }
-    // Also check after delay for dynamically rendered errors
-    setTimeout(checkForBuildError, 1000)
 
     return () => {
       window.removeEventListener("message", onMsg)
       window.removeEventListener("scroll", onScroll, true)
       window.removeEventListener('error', onError)
       window.removeEventListener('unhandledrejection', onUnhandledRejection)
-      window.removeEventListener('load', checkForBuildError)
+      window.removeEventListener('load', checkForNextjsErrorOverlay)
+      overlayObserver.disconnect()
       hoverHL.remove()
       selectHL.remove()
     }
