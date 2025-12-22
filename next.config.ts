@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'images.com',
+        hostname: 'images.unsplash.com',
       },
     ],
   },

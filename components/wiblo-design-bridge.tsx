@@ -10,27 +10,29 @@
     "borderColor", "borderStyle", "width", "height", "minWidth", "maxWidth", "minHeight", "maxHeight",
   ]
 
+  const IGNORE_TAGS = ["SCRIPT", "STYLE", "META", "LINK", "HEAD", "HTML", "NOSCRIPT"]
+
   export function WibloDesignBridge() {
     useEffect(() => {
-      console.log('[WibloDesignBridge] Component mounted')
-
       let enabled = false
       let selectedEl: HTMLElement | null = null
       let hoveredEl: HTMLElement | null = null
 
-      // Create highlight overlays
       const hoverHL = document.createElement("div")
-      hoverHL.style.cssText = "position:fixed;pointer-events:none;border:2px solid #60a5fa;background:rgba(96,165,250,0.1);z-index:999998;display:none;box-sizing:border-box;"
+      hoverHL.style.cssText =
+        "position:fixed;pointer-events:none;border:2px solid #60a5fa;background:rgba(96,165,250,0.1);z-index:999998;display:none;box-sizing:border-box;"
       document.body.appendChild(hoverHL)
 
       const selectHL = document.createElement("div")
-      selectHL.style.cssText = "position:fixed;pointer-events:none;border:2px solid #7156FF;background:rgba(113,86,255,0.1);z-index:999999;display:none;box-sizing:border-box;"
+      selectHL.style.cssText =
+        "position:fixed;pointer-events:none;border:2px solid #7156FF;background:rgba(113,86,255,0.1);z-index:999999;display:none;box-sizing:border-box;"
       const label = document.createElement("span")
-      label.style.cssText = "position:absolute;top:-22px;left:0;background:#7156FF;color:#fff;font-size:11px;font-weight:500;padding:2px 6px;border-radius:3px;font-family:system-ui;white-space:nowrap;"
+      label.style.cssText =
+        "position:absolute;top:-22px;left:0;background:#7156FF;color:#fff;font-size:11px;font-weight:500;padding:2px 6px;border-radius:3px;font-family:system-ui;white-space:nowrap;"
       selectHL.appendChild(label)
       document.body.appendChild(selectHL)
 
-      const ignore = (el: HTMLElement) => !el || ["SCRIPT","STYLE","META","LINK","HEAD","HTML","NOSCRIPT"].includes(el.tagName)
+      const ignore = (el: HTMLElement) => !el || IGNORE_TAGS.includes(el.tagName)
 
       const updateHighlight = (el: HTMLElement, hl: HTMLDivElement) => {
         const r = el.getBoundingClientRect()
@@ -53,14 +55,19 @@
       const getInfo = (el: HTMLElement) => {
         const cs = getComputedStyle(el)
         const r = el.getBoundingClientRect()
-        const styles: Record<string,string> = {}
-        STYLE_PROPS.forEach(p => { styles[p] = cs.getPropertyValue(p.replace(/[A-Z]/g, m => "-" + m.toLowerCase())) })
+        const styles: Record<string, string> = {}
+        STYLE_PROPS.forEach((p) => {
+          styles[p] = cs.getPropertyValue(p.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase()))
+        })
 
         const path: string[] = []
         let cur: HTMLElement | null = el
         while (cur && cur !== document.body) {
           let s = cur.tagName.toLowerCase()
-          if (cur.id) { path.unshift("#" + cur.id); break }
+          if (cur.id) {
+            path.unshift("#" + cur.id)
+            break
+          }
           if (cur.className && typeof cur.className === "string") {
             const cls = cur.className.split(" ").filter(Boolean).slice(0, 2)
             if (cls.length) s += "." + cls.join(".")
@@ -74,7 +81,8 @@
           tagName: el.tagName.toLowerCase(),
           className: typeof el.className === "string" ? el.className : "",
           id: el.id || null,
-          textContent: el.childNodes.length === 1 && el.childNodes[0]?.nodeType === 3 ? el.textContent?.slice(0, 100) : null,
+          textContent:
+            el.childNodes.length === 1 && el.childNodes[0]?.nodeType === 3 ? el.textContent?.slice(0, 100) : null,
           rect: { top: r.top, left: r.left, width: r.width, height: r.height },
           styles,
         }
@@ -139,97 +147,160 @@
       window.addEventListener("message", onMsg)
       window.parent?.postMessage({ type: "BRIDGE_READY" }, "*")
 
-      // Error monitoring
       const reportedErrors = new Set<string>()
 
-      // Uncaught exceptions
       const onError = (e: ErrorEvent) => {
-        if (!e.filename || e.filename.includes('extension://')) return
-        const key = e.message + ':' + e.lineno + ':' + e.colno
+        if (!e.filename || e.filename.includes("extension://")) return
+        const key = e.message + ":" + e.lineno + ":" + e.colno
         if (reportedErrors.has(key)) return
         reportedErrors.add(key)
-        console.log('[WibloDesignBridge] Runtime error detected:', e.message)
-        window.parent?.postMessage({
-          type: 'PREVIEW_ERROR',
-          error: { message: e.message, filename: e.filename, lineno: e.lineno, colno: e.colno, stack: e.error?.stack, type: 'runtime' }
-        }, '*')
+        window.parent?.postMessage(
+          {
+            type: "PREVIEW_ERROR",
+            error: {
+              message: e.message,
+              filename: e.filename,
+              lineno: e.lineno,
+              colno: e.colno,
+              stack: e.error?.stack,
+              type: "runtime",
+            },
+          },
+          "*"
+        )
       }
-      window.addEventListener('error', onError)
+      window.addEventListener("error", onError)
 
-      // Unhandled promise rejections
       const onUnhandledRejection = (e: PromiseRejectionEvent) => {
         const message = e.reason?.message || String(e.reason)
         if (reportedErrors.has(message)) return
         reportedErrors.add(message)
-        console.log('[WibloDesignBridge] Unhandled rejection detected:', message)
-        window.parent?.postMessage({
-          type: 'PREVIEW_ERROR',
-          error: { message, stack: e.reason?.stack, type: 'unhandled-rejection' }
-        }, '*')
+        window.parent?.postMessage(
+          {
+            type: "PREVIEW_ERROR",
+            error: { message, stack: e.reason?.stack, type: "unhandled-rejection" },
+          },
+          "*"
+        )
       }
-      window.addEventListener('unhandledrejection', onUnhandledRejection)
+      window.addEventListener("unhandledrejection", onUnhandledRejection)
 
-      // Detect Next.js error overlay (for errors caught by React/Next.js error boundaries)
+      let shadowObserver: MutationObserver | null = null
+      let observedPortal: Element | null = null
+      let portalShadowAttempts = 0
+      const MAX_PORTAL_SHADOW_ATTEMPTS = 10
+
+      const extractOverlayMessage = (errorDialog: Element) => {
+        const header =
+          (errorDialog.querySelector("[data-nextjs-dialog-header]") as HTMLElement | null)?.textContent?.trim() ?? ""
+        const body =
+          (errorDialog.querySelector("[data-nextjs-dialog-body]") as HTMLElement | null)?.textContent?.trim() ?? ""
+        const codeframe =
+          (errorDialog.querySelector("[data-nextjs-codeframe]") as HTMLElement | null)?.textContent?.trim() ?? ""
+
+        let message = [header, body, codeframe].filter(Boolean).join("\n").trim()
+
+        if (!message) {
+          const rawText = (errorDialog as HTMLElement).innerText || errorDialog.textContent || ""
+          message = rawText.replace(/\n{3,}/g, "\n\n").trim()
+        }
+
+        if (!message) {
+          message = "Next.js error overlay detected"
+        }
+
+        return message.slice(0, 2000)
+      }
+
       const checkForNextjsErrorOverlay = () => {
-        const portal = document.querySelector('nextjs-portal')
-        console.log('[WibloDesignBridge] Checking for overlay:', {
-          portalExists: !!portal,
-          shadowRootExists: !!portal?.shadowRoot,
-          shadowRootMode: portal?.shadowRoot ? 'open' : 'none',
-          dialogInShadow: !!portal?.shadowRoot?.querySelector('[data-nextjs-dialog]'),
-          dialogInDocument: !!document.querySelector('[data-nextjs-dialog]')
-        })
+        let errorDialog: Element | null = document.querySelector("[data-nextjs-dialog]")
 
-        // First try regular DOM
-        let errorDialog = document.querySelector('[data-nextjs-dialog]')
-
-        // If not found, check inside nextjs-portal's shadow root (Next.js uses Shadow DOM)
         if (!errorDialog) {
+          const portal = document.querySelector("nextjs-portal")
           if (portal?.shadowRoot) {
-            errorDialog = portal.shadowRoot.querySelector('[data-nextjs-dialog]')
+            errorDialog = portal.shadowRoot.querySelector("[data-nextjs-dialog]")
           }
         }
 
         if (!errorDialog) return
 
-        const header = (errorDialog.querySelector('[data-nextjs-dialog-header]') as HTMLElement)?.textContent || ''
-        const body = (errorDialog.querySelector('[data-nextjs-dialog-body]') as HTMLElement)?.textContent || ''
-        const codeframe = (errorDialog.querySelector('[data-nextjs-codeframe]') as HTMLElement)?.textContent || ''
-
-        const message = [header, body, codeframe].filter(Boolean).join('\n').slice(0, 2000)
+        const message = extractOverlayMessage(errorDialog)
         if (!message || reportedErrors.has(message)) return
 
-        console.log('[WibloDesignBridge] Next.js overlay error found:', message.slice(0, 100))
         reportedErrors.add(message)
-        window.parent?.postMessage({
-          type: 'PREVIEW_ERROR',
-          error: { message, type: 'nextjs-overlay' }
-        }, '*')
+        window.parent?.postMessage(
+          {
+            type: "PREVIEW_ERROR",
+            error: { message, type: "nextjs-overlay" },
+          },
+          "*"
+        )
       }
 
-      const overlayObserver = new MutationObserver((mutations) => {
-        console.log('[WibloDesignBridge] Mutation detected:', mutations.length, 'changes')
+      const observePortalShadowRoot = () => {
+        const portal = document.querySelector("nextjs-portal")
+
+        if (!portal) {
+          if (observedPortal) {
+            shadowObserver?.disconnect()
+            shadowObserver = null
+            observedPortal = null
+          }
+          portalShadowAttempts = 0
+          return
+        }
+
+        if (portal !== observedPortal) {
+          observedPortal = portal
+          portalShadowAttempts = 0
+          shadowObserver?.disconnect()
+          shadowObserver = null
+        }
+
+        const shadowRoot = portal.shadowRoot
+        if (!shadowRoot) {
+          if (portalShadowAttempts < MAX_PORTAL_SHADOW_ATTEMPTS) {
+            portalShadowAttempts += 1
+            setTimeout(observePortalShadowRoot, 50)
+          }
+          return
+        }
+
+        if (!shadowObserver) {
+          shadowObserver = new MutationObserver(() => {
+            checkForNextjsErrorOverlay()
+          })
+          shadowObserver.observe(shadowRoot, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+          })
+          checkForNextjsErrorOverlay()
+        }
+      }
+
+      const bodyObserver = new MutationObserver(() => {
+        observePortalShadowRoot()
         checkForNextjsErrorOverlay()
       })
-      overlayObserver.observe(document.body, { childList: true, subtree: true })
+      bodyObserver.observe(document.body, { childList: true, subtree: true })
 
-      if (document.readyState === 'complete') {
-        console.log('[WibloDesignBridge] Document ready, checking for overlay')
+      observePortalShadowRoot()
+      if (document.readyState === "complete") {
         checkForNextjsErrorOverlay()
       } else {
-        window.addEventListener('load', () => {
-          console.log('[WibloDesignBridge] Window loaded, checking for overlay')
-          checkForNextjsErrorOverlay()
-        })
+        window.addEventListener("load", checkForNextjsErrorOverlay)
       }
 
       return () => {
-        console.log('[WibloDesignBridge] Component unmounting')
         window.removeEventListener("message", onMsg)
         window.removeEventListener("scroll", onScroll, true)
-        window.removeEventListener('error', onError)
-        window.removeEventListener('unhandledrejection', onUnhandledRejection)
-        overlayObserver.disconnect()
+        window.removeEventListener("error", onError)
+        window.removeEventListener("unhandledrejection", onUnhandledRejection)
+        window.removeEventListener("load", checkForNextjsErrorOverlay)
+        bodyObserver.disconnect()
+        shadowObserver?.disconnect()
         hoverHL.remove()
         selectHL.remove()
       }
