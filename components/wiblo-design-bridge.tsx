@@ -30,7 +30,6 @@ export function WibloDesignBridge() {
 
     const ignore = (el: HTMLElement) => !el || ["SCRIPT","STYLE","META","LINK","HEAD","HTML","NOSCRIPT"].includes(el.tagName)
 
-    // Helper to update highlight position
     const updateHighlight = (el: HTMLElement, hl: HTMLDivElement) => {
       const r = el.getBoundingClientRect()
       hl.style.top = r.top + "px"
@@ -39,7 +38,6 @@ export function WibloDesignBridge() {
       hl.style.height = r.height + "px"
     }
 
-    // Update positions on scroll
     const onScroll = () => {
       if (!enabled) return
       if (selectedEl && selectHL.style.display !== "none") {
@@ -56,7 +54,6 @@ export function WibloDesignBridge() {
       const styles: Record<string,string> = {}
       STYLE_PROPS.forEach(p => { styles[p] = cs.getPropertyValue(p.replace(/[A-Z]/g, m => "-" + m.toLowerCase())) })
 
-      // Generate selector
       const path: string[] = []
       let cur: HTMLElement | null = el
       while (cur && cur !== document.body) {
@@ -121,7 +118,7 @@ export function WibloDesignBridge() {
         document.addEventListener("click", onClick, true)
         document.addEventListener("mouseover", onOver, true)
         document.addEventListener("mouseout", onOut, true)
-        window.addEventListener("scroll", onScroll, true) // capture phase for nested scrolls
+        window.addEventListener("scroll", onScroll, true)
         window.parent?.postMessage({ type: "DESIGN_MODE_READY" }, "*")
       } else if (e.data?.type === "DESIGN_MODE_DISABLE") {
         enabled = false
@@ -138,9 +135,83 @@ export function WibloDesignBridge() {
     }
 
     window.addEventListener("message", onMsg)
+
+    // NEW: Send BRIDGE_READY on mount - parent will respond with current state
+    // This handles hot-reloads: new iframe content announces itself, parent re-sends enable/disable
+    window.parent?.postMessage({ type: "BRIDGE_READY" }, "*")
+
+    // Error monitoring
+    const reportedErrors = new Set<string>()
+
+    // Uncaught exceptions
+    const onError = (e: ErrorEvent) => {
+      if (!e.filename || e.filename.includes('extension://')) return
+      const key = e.message + ':' + e.lineno + ':' + e.colno
+      if (reportedErrors.has(key)) return
+      reportedErrors.add(key)
+      window.parent?.postMessage({
+        type: 'PREVIEW_ERROR',
+        error: { message: e.message, filename: e.filename, lineno: e.lineno, colno: e.colno, stack: e.error?.stack, type: 'runtime' }
+      }, '*')
+    }
+    window.addEventListener('error', onError)
+
+    // Unhandled promise rejections
+    const onUnhandledRejection = (e: PromiseRejectionEvent) => {
+      const message = e.reason?.message || String(e.reason)
+      if (reportedErrors.has(message)) return
+      reportedErrors.add(message)
+      window.parent?.postMessage({
+        type: 'PREVIEW_ERROR',
+        error: { message, stack: e.reason?.stack, type: 'unhandled-rejection' }
+      }, '*')
+    }
+    window.addEventListener('unhandledrejection', onUnhandledRejection)
+
+    // Check for Next.js error overlay
+    const checkForBuildError = () => {
+      const nextjsError = document.querySelector('nextjs-portal')
+      const errorOverlay = document.querySelector('[data-nextjs-dialog]')
+      const buildError = document.querySelector('body > pre')
+
+      if (nextjsError || errorOverlay) {
+        const errorTitle = document.querySelector('[data-nextjs-dialog-header]')?.textContent
+          || document.querySelector('h1')?.textContent
+          || 'Build error detected'
+        const errorBody = document.querySelector('[data-nextjs-codeframe]')?.textContent
+          || document.querySelector('[data-nextjs-dialog-body]')?.textContent
+          || ''
+
+        const msg = errorTitle + (errorBody ? '\n' + errorBody : '')
+        if (!reportedErrors.has(msg)) {
+          reportedErrors.add(msg)
+          window.parent?.postMessage({ type: 'PREVIEW_ERROR', error: { message: msg, type: 'build' } }, '*')
+        }
+      } else if (buildError && document.title.includes('Error')) {
+        // Plain text error page (common for syntax errors)
+        const msg = buildError.textContent?.slice(0, 1000) || 'Build error'
+        if (!reportedErrors.has(msg)) {
+          reportedErrors.add(msg)
+          window.parent?.postMessage({ type: 'PREVIEW_ERROR', error: { message: msg, type: 'build' } }, '*')
+        }
+      }
+    }
+
+    // Check immediately if page is loaded, otherwise wait for load event
+    if (document.readyState === 'complete') {
+      checkForBuildError()
+    } else {
+      window.addEventListener('load', checkForBuildError)
+    }
+    // Also check after delay for dynamically rendered errors
+    setTimeout(checkForBuildError, 1000)
+
     return () => {
       window.removeEventListener("message", onMsg)
       window.removeEventListener("scroll", onScroll, true)
+      window.removeEventListener('error', onError)
+      window.removeEventListener('unhandledrejection', onUnhandledRejection)
+      window.removeEventListener('load', checkForBuildError)
       hoverHL.remove()
       selectHL.remove()
     }
