@@ -5,11 +5,13 @@ import { FeaturesSection } from "@/components/sections/features/FeaturesSection"
 import { CTASection } from "@/components/sections/cta/CTASection"
 import { LocationSection } from "@/components/sections/location/LocationSection"
 import { FaqSection } from "@/components/sections/faq/FaqSection"
+import { ChristmasReindeer } from "@/components/decorations/ChristmasReindeer"
 import { businessInfo } from "@/lib/data/business-info"
 
 export default function Home() {
   return (
     <>
+      <ChristmasReindeer />
       <HeroWithImage
         subtitle="Dr. Kamilah Jordaan"
         title="Sports & Family Chiropractic Care"

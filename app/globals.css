@@ -269,4 +269,18 @@
                       radial-gradient(circle at 75% 75%, oklch(0.70 0.12 85 / 0.08) 2px, transparent 2px);
     background-size: 60px 60px;
   }
+
+  /* Slow bounce animation for reindeer */
+  @keyframes bounce-slow {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 3s ease-in-out infinite;
+  }
 }
